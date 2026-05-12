@@ -6,7 +6,6 @@
 #
 # To add a new project: see README.md in this folder.
 # ===========================================================================
-
 {
 	# Global options
 	email local@localhost
