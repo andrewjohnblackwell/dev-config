@@ -1,0 +1,23 @@
+# ===========================================================================
+# Main Caddyfile — local development reverse proxy
+# ---------------------------------------------------------------------------
+# DO NOT add per-project blocks here. Each project gets its own file in
+# ./sites/*.caddy and is auto-imported below.
+#
+# To add a new project: see README.md in this folder.
+# ===========================================================================
+
+{
+	# Global options
+	email local@localhost
+
+	# Use Caddy's local self-signed CA for all sites.
+	# Run `sudo caddy trust` once to add that CA to the macOS keychain.
+	local_certs
+
+	# Admin API listens on localhost:2019 — required for `caddy reload` to work.
+	admin localhost:2019
+}
+
+# Auto-import every project snippet under sites/
+import sites/*.caddy

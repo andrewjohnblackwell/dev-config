@@ -1,0 +1,20 @@
+# belstra-milling — Bedrock WordPress site
+# Source: ~/DevKinsta/public/belstra-milling
+# Docker compose exposes Apache on host port 8081.
+
+belstra-milling.test, www.belstra-milling.test, belstra-milling.local, www.belstra-milling.local {
+	reverse_proxy 127.0.0.1:8081 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+	}
+
+	encode gzip zstd
+
+	log {
+		output file /usr/local/var/log/caddy/belstra-milling.log {
+			roll_size 10MiB
+			roll_keep 3
+		}
+		format console
+	}
+}
